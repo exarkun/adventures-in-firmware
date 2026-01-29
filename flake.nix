@@ -13,23 +13,31 @@
         
         # ARM bare-metal toolchain
         gcc-arm = pkgs.gcc-arm-embedded;
-        
+
+        mkFirmware = { targetBoardName, nativeBuildInputs }: pkgs.stdenv.mkDerivation {
+          name = "firmware-${targetBoardName}";
+          src = ./.;
+
+          inherit nativeBuildInputs;
+
+          buildPhase = ''
+            make TARGET_BOARD_NAME=${targetBoardName}
+          '';
+
+          installPhase = ''
+            mkdir -p $out/bin
+            cp build/* $out/bin/
+          '';
+        };
       in {
         packages = {
-          default = pkgs.stdenv.mkDerivation {
-            name = "cortex-m0-firmware";
-            src = ./.;
-
+          atmega328p = mkFirmware {
+            targetBoardName = "atmega328p";
             nativeBuildInputs = [ gcc-arm ];
-
-            buildPhase = ''
-              make
-            '';
-
-            installPhase = ''
-              mkdir -p $out/bin
-              cp build/* $out/bin/
-            '';
+          };
+          stm32f030f4 = mkFirmware {
+            targetBoardName = "stm32f030f4";
+            nativeBuildInputs = [ pkgs.pkgsCross.avr.buildPackages.gcc ];
           };
         };
 
