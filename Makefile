@@ -4,18 +4,22 @@ OBJCOPY = arm-none-eabi-objcopy
 OBJDUMP = arm-none-eabi-objdump
 SIZE = arm-none-eabi-size
 
+# Target
+TARGET_BOARD_NAME ?= STM32F030F4
+
 # Directories
-SRC_DIR = src
+APP_SRC_DIR = src
+BOARD_SRC_DIR = board/$(TARGET_BOARD_NAME)
 BUILD_DIR = build
 
 # Compiler flags
 CFLAGS = -mcpu=cortex-m0 -mthumb -O2 -g -Wall -Wextra
 
 # Linker flags
-LDFLAGS = -mcpu=cortex-m0 -mthumb -T src/linker.ld -nostartfiles -Wl,-Map=$(BUILD_DIR)/firmware.map
+LDFLAGS = -mcpu=cortex-m0 -mthumb -T $(BOARD_SRC_DIR)/linker.ld -nostartfiles -Wl,-Map=$(BUILD_DIR)/firmware.map
 
 # Source files
-SRCS = $(SRC_DIR)/startup.c $(SRC_DIR)/main.c
+SRCS = $(BOARD_SRC_DIR)/startup.c $(APP_SRC_DIR)/main.c
 
 # Object files
 OBJS = $(BUILD_DIR)/startup.o $(BUILD_DIR)/main.o
@@ -36,11 +40,11 @@ $(BUILD_DIR):
 	mkdir -p $(BUILD_DIR)
 
 # Compile startup code
-$(BUILD_DIR)/startup.o: $(SRC_DIR)/startup.c | $(BUILD_DIR)
+$(BUILD_DIR)/startup.o: $(BOARD_SRC_DIR)/startup.c | $(BUILD_DIR)
 	$(CC) -c $(CFLAGS) $< -o $@
 
 # Compile main application
-$(BUILD_DIR)/main.o: $(SRC_DIR)/main.c | $(BUILD_DIR)
+$(BUILD_DIR)/main.o: $(APP_SRC_DIR)/main.c | $(BUILD_DIR)
 	$(CC) -c $(CFLAGS) $< -o $@
 
 # Link

@@ -1,15 +1,17 @@
-/* Entry Point */
+/* Linker script for STM32F030F4 */
+/* 16KB Flash, 4KB RAM */
+
 ENTRY(Reset_Handler)
 
-/* Memory layout - ADJUST THESE FOR YOUR SPECIFIC MICROCONTROLLER */
+/* Memory layout for STM32F030F4 */
 MEMORY
 {
-    FLASH (rx)  : ORIGIN = 0x00000000, LENGTH = 64K   /* Adjust size for your chip */
-    RAM (rwx)   : ORIGIN = 0x20000000, LENGTH = 8K    /* Adjust size for your chip */
+    FLASH (rx)  : ORIGIN = 0x08000000, LENGTH = 16K
+    RAM (rwx)   : ORIGIN = 0x20000000, LENGTH = 4K
 }
 
-/* Stack size */
-_stack_size = 0x400;  /* 1KB stack */
+/* Stack size - conservative for 4KB RAM */
+_stack_size = 0x300;  /* 768 bytes */
 
 SECTIONS
 {
