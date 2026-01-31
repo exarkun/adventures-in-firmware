@@ -1,5 +1,5 @@
-#include "app.h"
-#include "hal.h"
+#include "app/app.h"
+#include "hal/hal.h"
 
 void app_init(void) {
     // Nothing to initialize
