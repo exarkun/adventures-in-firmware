@@ -1,7 +1,14 @@
+#include "hal/hal.h"
+#include "app/app.h"
+
+// Platform-independent main
 int main(void) {
-    // Platform-independent main
-    while(1) {
-        // Idle loop
+    hal_init();
+    app_init();
+    
+    // Dispatch to app-specific code
+    while (1) {
+        app_loop();
     }
     
     return 0;

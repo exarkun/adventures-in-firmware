@@ -24,6 +24,8 @@ BIN = $(BUILD_DIR)/firmware.bin
 HEX = $(BUILD_DIR)/firmware.hex
 DIS = $(BUILD_DIR)/firmware.dis
 
+CFLAGS += -Iinclude
+
 # Default target
 all: $(TARGETS)
 	@echo "Build complete for $(TARGET_BOARD_NAME)!"
@@ -34,10 +36,10 @@ $(BUILD_DIR):
 	mkdir -p $(BUILD_DIR)
 
 # Compile source files
-$(BUILD_DIR)/%.o: $(BOARD_SRC_DIR)/%.c
+$(BUILD_DIR)/%.o: $(BOARD_SRC_DIR)/%.c | $(BUILD_DIR)
 	$(CC) -c $(CFLAGS) $< -o $@
 
-$(BUILD_DIR)/%.o: $(APP_SRC_DIR)/%.c
+$(BUILD_DIR)/%.o: $(APP_SRC_DIR)/%.c | $(BUILD_DIR)
 	$(CC) -c $(CFLAGS) $< -o $@
 
 # Link
