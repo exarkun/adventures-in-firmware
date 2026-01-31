@@ -2,7 +2,7 @@
 #include "hal/hal.h"
 
 void app_init(void) {
-    hal_gpio_set(1);  // Turn LED on
+    hal_led_set(1);  // Turn LED on
 }
 
 void app_loop(void) {

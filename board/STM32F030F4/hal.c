@@ -16,6 +16,6 @@ void hal_delay_ms(uint32_t ms) {
 #error "hal_delay_ms not implemented for STM"
 }
 
-void hal_gpio_set(uint8_t state) {
-#error "hal_gpio_set not implemented for STM"
+void hal_led_set(uint8_t state) {
+#error "hal_led_set not implemented for STM"
 }
