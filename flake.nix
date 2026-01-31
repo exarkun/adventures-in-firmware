@@ -23,14 +23,14 @@
         # ARM bare-metal toolchain
         gcc-arm = pkgs.gcc-arm-embedded;
 
-        mkFirmware = { targetBoardName, nativeBuildInputs }: pkgs.stdenv.mkDerivation {
+        mkFirmware = { targetBoardName, nativeBuildInputs, app }: pkgs.stdenv.mkDerivation {
           name = "firmware-${targetBoardName}";
           src = ./.;
 
           inherit nativeBuildInputs;
 
           buildPhase = ''
-            make TARGET_BOARD_NAME=${targetBoardName}
+            make TARGET_BOARD_NAME=${targetBoardName} APP=${app}
           '';
 
           installPhase = ''
@@ -40,13 +40,15 @@
         };
       in {
         packages = {
-          atmega664pa = mkFirmware {
+          blink_atmega664pa = mkFirmware {
             targetBoardName = "atmega664pa";
             nativeBuildInputs = [ pkgs.pkgsCross.avr.buildPackages.gcc ];
+            app = "blink";
           };
-          stm32f030f4 = mkFirmware {
+          blink_stm32f030f4 = mkFirmware {
             targetBoardName = "stm32f030f4";
             nativeBuildInputs = [ gcc-arm ];
+            app = "blink";
           };
           blink_x86_64-linux = mkFirmware {
             targetBoardName = "x86_64-linux";
