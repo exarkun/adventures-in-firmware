@@ -2,15 +2,12 @@
 
 #include "hal/hal.h"
 
-// TODO Pin mappings are Core+ specific, need better factoring
-// TODO PARAMETERS NOT GLOBALS!!
-#define LED_PIN 1 // D5 - TODO get the full mapping
-
-#define SET_OUTPUT(pin) { DDRB |= 1 << (pin); }
+uint8_t abstract_pin_to_digital_pin(uint8_t abstract_pin) {
+  return abstract_pin;
+}
 
 void hal_init(void) {
   /* ATmega644PA initialization */
-  SET_OUTPUT(LED_PIN);
 }
 
 void hal_delay_ms(uint32_t ms) {
@@ -23,10 +20,16 @@ void hal_delay_ms(uint32_t ms) {
     }
 }
 
-void hal_led_set(uint8_t state) {
+void hal_gpio_set_output(uint8_t pin) {
+  DDRB |= 1 << abstract_pin_to_digital_pin(pin);
+}
+
+
+void hal_gpio_set(uint8_t pin, uint8_t state) {
+    const uint8_t digital_pin = abstract_pin_to_digital_pin(pin);
     if (state) {
-        PORTB |= 1 << LED_PIN;
+        PORTB |= 1 << digital_pin;
     } else {
-        PORTB &= ~(1 << LED_PIN);
+        PORTB &= ~(1 << digital_pin);
     }
 }
