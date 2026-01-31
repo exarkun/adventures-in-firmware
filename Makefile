@@ -4,14 +4,27 @@ APP ?= blink
 BOARD_DIR = board/$(TARGET_BOARD_NAME)
 BUILD_DIR = build
 
-# Board defines: CC, OBJCOPY, SIZE, CFLAGS, LDFLAGS, OBJS, TARGETS
+# Board defines: BOARD_CC, BOARD_OBJCOPY, BOARD_SIZE, BOARD_CFLAGS, BOARD_LDFLAGS, BOARD_OBJS, BOARD_TARGETS
 include $(BOARD_DIR)/board.mk
+
+# The board defines the MCU and the MCU determines the C compiler and related
+# bits of the toolchain so take whatever tools the board specified.
+CC = $(BOARD_CC)
+OBJCOPY = $(BOARD_OBJCOPY)
+
+# Also take the compiler and linker flags and augment them with some generic stuff.
+CFLAGS = $(BOARD_CFLAGS) -O2 -Wall -Wextra
+LDFLAGS = $(BOARD_LDFLAGS)
 
 ELF = $(BUILD_DIR)/firmware.elf
 HEX = $(BUILD_DIR)/firmware.hex
 BIN = $(BUILD_DIR)/firmware.bin
 
-all: $(TARGETS)
+# The non-board object files.  It might be handy to let the chosen app define
+# the necessary object files at some point.
+APP_OBJS = $(BUILD_DIR)/main.o $(BUILD_DIR)/app.o
+
+all: $(ELF) $(HEX) $(BIN)
 	@$(SIZE) $(ELF)
 
 $(BUILD_DIR):
@@ -26,7 +39,7 @@ $(BUILD_DIR)/%.o: src/%.c | $(BUILD_DIR)
 $(BUILD_DIR)/%.o: src/apps/$(APP)/%.c | $(BUILD_DIR)
 	$(CC) -c $(CFLAGS) -Iinclude $< -o $@
 
-$(ELF): $(OBJS)
+$(ELF): $(BOARD_OBJS) $(APP_OBJS)
 	$(CC) $(LDFLAGS) -o $@ $^
 
 $(HEX): $(ELF)

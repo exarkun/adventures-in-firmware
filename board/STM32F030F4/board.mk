@@ -1,16 +1,13 @@
 # ARM Cortex-M0 toolchain
-CC = arm-none-eabi-gcc
-OBJCOPY = arm-none-eabi-objcopy
-OBJDUMP = arm-none-eabi-objdump
-SIZE = arm-none-eabi-size
+BOARD_CC = arm-none-eabi-gcc
+BOARD_OBJCOPY = arm-none-eabi-objcopy
+BOARD_OBJDUMP = arm-none-eabi-objdump
+BOARD_SIZE = arm-none-eabi-size
 
 # Compiler flags
-CFLAGS = -mcpu=cortex-m0 -mthumb -O2 -g -Wall -Wextra
+BOARD_CFLAGS = -mcpu=cortex-m0 -mthumb
 
 # Linker flags
-LDFLAGS = -mcpu=cortex-m0 -mthumb -T $(BOARD_SRC_DIR)/linker.ld -nostartfiles -Wl,-Map=$(BUILD_DIR)/firmware.map
+BOARD_LDFLAGS = -mcpu=cortex-m0 -mthumb -T $(BOARD_SRC_DIR)/linker.ld -nostartfiles -Wl,-Map=$(BUILD_DIR)/firmware.map
 
-OBJS = $(BUILD_DIR)/hal.o $(BUILD_DIR)/main.o $(BUILD_DIR)/app.o
-
-# Output targets
-TARGETS = $(HEX)
+BOARD_OBJS = $(BUILD_DIR)/hal.o
