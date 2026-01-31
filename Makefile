@@ -6,39 +6,17 @@ APP_SRC_DIR = src
 BOARD_SRC_DIR = board/$(TARGET_BOARD_NAME)
 BUILD_DIR = build
 
-# Board-specific configuration
-ifeq ($(TARGET_BOARD_NAME),STM32F030F4)
-    # ARM Cortex-M0 toolchain
-    CC = arm-none-eabi-gcc
-    OBJCOPY = arm-none-eabi-objcopy
-    OBJDUMP = arm-none-eabi-objdump
-    SIZE = arm-none-eabi-size
-
-    CFLAGS = -mcpu=cortex-m0 -mthumb -O2 -g -Wall -Wextra
-    LDFLAGS = -mcpu=cortex-m0 -mthumb -T $(BOARD_SRC_DIR)/linker.ld -nostartfiles -Wl,-Map=$(BUILD_DIR)/firmware.map
-
-    SRCS = $(BOARD_SRC_DIR)/startup.c $(APP_SRC_DIR)/main.c
-    OBJS = $(BUILD_DIR)/startup.o $(BUILD_DIR)/main.o
-
-    TARGETS = $(BUILD_DIR)/firmware.bin $(BUILD_DIR)/firmware.hex $(BUILD_DIR)/firmware.dis
-
-else ifeq ($(TARGET_BOARD_NAME),ATMEGA644PA)
-    # AVR toolchain
-    CC = avr-gcc
-    OBJCOPY = avr-objcopy
-    SIZE = avr-size
-
-    CFLAGS = -mmcu=atmega644p -DF_CPU=16000000UL -O2 -g -Wall -Wextra
-    LDFLAGS = -mmcu=atmega644p
-
-    SRCS = $(BOARD_SRC_DIR)/hal.c $(APP_SRC_DIR)/main.c
-    OBJS = $(BUILD_DIR)/hal.o $(BUILD_DIR)/main.o
-
-    TARGETS = $(BUILD_DIR)/firmware.hex
-
-else
-    $(error Unknown board: $(TARGET_BOARD_NAME))
-endif
+# Get the board-specific toolchain
+# Must set:
+#   CC
+#   OBJCOPY
+#   SIZE
+#   CFLAGS
+#   LDFLAGS
+#   SRCS
+#   OBJS
+#   TARGETS
+include $(BOARD_SRC_DIR)/board.mk
 
 # Common files
 ELF = $(BUILD_DIR)/firmware.elf
