@@ -9,8 +9,17 @@
   outputs = { self, nixpkgs, flake-utils }:
     flake-utils.lib.eachDefaultSystem (system:
       let
-        pkgs = nixpkgs.legacyPackages.${system};
-        
+        pkgs = import nixpkgs {
+          inherit system;
+          config = {
+            allowUnfree = true;
+            permittedInsecurePackages = [
+              "segger-jlink-qt4-874"
+            ];
+            segger-jlink.acceptLicense = true;
+          };
+        };
+
         # ARM bare-metal toolchain
         gcc-arm = pkgs.gcc-arm-embedded;
 
@@ -31,8 +40,8 @@
         };
       in {
         packages = {
-          atmega328p = mkFirmware {
-            targetBoardName = "atmega328p";
+          atmega664pa = mkFirmware {
+            targetBoardName = "atmega664pa";
             nativeBuildInputs = [ gcc-arm ];
           };
           stm32f030f4 = mkFirmware {
@@ -42,11 +51,14 @@
         };
 
         devShells.default = pkgs.mkShell {
-          buildInputs = [ 
+          buildInputs = [
             gcc-arm
-            pkgs.openocd  # For flashing
+            pkgs.openocd # For flashing stm32f030f4
+            pkgs.avrdude # For flashing atmega328p
+            pkgs.segger-jlink # For flashing stuff
           ];
-          
+          # JLinkExe -device atmega328p -if SWD -speed 4000 -autoconnect 1
+
           shellHook = ''
             echo "Cortex M0 Development Environment"
             echo "Available commands:"
