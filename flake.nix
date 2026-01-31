@@ -48,11 +48,17 @@
             targetBoardName = "stm32f030f4";
             nativeBuildInputs = [ gcc-arm ];
           };
+          blink_x86_64-linux = mkFirmware {
+            targetBoardName = "x86_64-linux";
+            nativeBuildInputs = [ pkgs.clang ];
+            app = "blink";
+          };
         };
 
         devShells.default = pkgs.mkShell {
           buildInputs = [
             # Various compiler toolchains
+            pkgs.clang
             gcc-arm
             pkgs.pkgsCross.avr.buildPackages.gcc
 
