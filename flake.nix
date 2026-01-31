@@ -42,17 +42,21 @@
         packages = {
           atmega664pa = mkFirmware {
             targetBoardName = "atmega664pa";
-            nativeBuildInputs = [ gcc-arm ];
+            nativeBuildInputs = [ pkgs.pkgsCross.avr.buildPackages.gcc ];
           };
           stm32f030f4 = mkFirmware {
             targetBoardName = "stm32f030f4";
-            nativeBuildInputs = [ pkgs.pkgsCross.avr.buildPackages.gcc ];
+            nativeBuildInputs = [ gcc-arm ];
           };
         };
 
         devShells.default = pkgs.mkShell {
           buildInputs = [
+            # Various compiler toolchains
             gcc-arm
+            pkgs.pkgsCross.avr.buildPackages.gcc
+
+            # And flashing tools
             pkgs.openocd # For flashing stm32f030f4
             pkgs.avrdude # For flashing atmega328p
             pkgs.segger-jlink # For flashing stuff

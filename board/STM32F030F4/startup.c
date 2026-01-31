@@ -10,6 +10,9 @@ extern uint32_t _sidata;    /* Start of .data in FLASH */
 extern uint32_t _sbss;      /* Start of .bss */
 extern uint32_t _ebss;      /* End of .bss */
 
+// 
+void hal_init(void);
+
 /* Main application entry point */
 extern int main(void);
 
@@ -117,7 +120,9 @@ void Reset_Handler(void) {
     while (dst < &_ebss) {
         *dst++ = 0;
     }
-    
+
+    hal_init();
+
     /* Call main application */
     main();
     
