@@ -24,9 +24,9 @@ OBJCOPY = $(BOARD_OBJCOPY)
 CFLAGS = $(BOARD_CFLAGS) -O2 -Wall -Wextra
 LDFLAGS = $(BOARD_LDFLAGS)
 
-ELF = $(BUILD_DIR)/firmware.elf
-HEX = $(BUILD_DIR)/firmware.hex
-BIN = $(BUILD_DIR)/firmware.bin
+ELF = $(BUILD_DIR)/$(PRODUCT).elf
+HEX = $(BUILD_DIR)/$(PRODUCT).hex
+BIN = $(BUILD_DIR)/$(PRODUCT).bin
 
 # The non-board object files
 APP_OBJS = $(BUILD_DIR)/main.o $(BUILD_DIR)/app.o

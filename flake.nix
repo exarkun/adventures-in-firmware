@@ -41,12 +41,12 @@
       in {
         packages = {
           blink_atmega644pa = mkFirmware {
-            targetBoardName = "atmega644pa";
+            targetBoardName = "ATMEGA644PA";
             nativeBuildInputs = [ pkgs.pkgsCross.avr.buildPackages.gcc ]; 
             app = "blink";
           };
           blink_stm32f030f4 = mkFirmware {
-            targetBoardName = "stm32f030f4";
+            targetBoardName = "STM32F030F4";
             nativeBuildInputs = [ gcc-arm ];
             app = "blink";
           };
@@ -57,7 +57,7 @@
           };
 
           pin_tool_atmega644pa = mkFirmware {
-            targetBoardName = "atmega644pa";
+            targetBoardName = "ATMEGA644PA";
             nativeBuildInputs = [ pkgs.pkgsCross.avr.buildPackages.gcc ];
             app = "pin_tool";
           };
