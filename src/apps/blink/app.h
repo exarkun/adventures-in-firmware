@@ -4,7 +4,7 @@
 #include <stdint.h>
 
 typedef struct {
-    uint8_t led_pin;
+    hal_pin_t *led_pin;
 } blink_config_t;
 
 void app_init(blink_config_t *config);

@@ -44,7 +44,7 @@ $(BUILD_DIR)/%.o: src/apps/$(APP)/%.c | $(BUILD_DIR)
 	$(CC) -c $(CFLAGS) -Iinclude $< -o $@
 
 $(BUILD_DIR)/main.o: $(PRODUCT_DIR)/main.c | $(BUILD_DIR)
-	$(CC) -c $(CFLAGS) -Iinclude -Isrc/apps/$(APP) $< -o $@
+	$(CC) -c $(CFLAGS) -Iinclude -I$(BOARD_DIR) -Isrc/apps/$(APP) $< -o $@
 
 $(ELF): $(BOARD_OBJS) $(APP_OBJS)
 	$(CC) $(LDFLAGS) -o $@ $^
