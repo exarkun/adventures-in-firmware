@@ -40,9 +40,9 @@
         };
       in {
         packages = {
-          blink_atmega664pa = mkFirmware {
-            targetBoardName = "atmega664pa";
-            nativeBuildInputs = [ pkgs.pkgsCross.avr.buildPackages.gcc ];
+          blink_atmega644pa = mkFirmware {
+            targetBoardName = "atmega644pa";
+            nativeBuildInputs = [ pkgs.pkgsCross.avr.buildPackages.gcc ]; 
             app = "blink";
           };
           blink_stm32f030f4 = mkFirmware {
@@ -54,6 +54,12 @@
             targetBoardName = "x86_64-linux";
             nativeBuildInputs = [ pkgs.clang ];
             app = "blink";
+          };
+
+          pin_tool_atmega644pa = mkFirmware {
+            targetBoardName = "atmega644pa";
+            nativeBuildInputs = [ pkgs.pkgsCross.avr.buildPackages.gcc ];
+            app = "pin_tool";
           };
         };
 

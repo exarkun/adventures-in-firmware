@@ -1,17 +1,12 @@
-#include "app/app.h"
 #include "hal/hal.h"
+#include "app.h"
 
-// TODO Pin mappings are Core+ specific, need better factoring
-// TODO PARAMETERS NOT GLOBALS!!
-#define LED_PIN 1 // D5 - TODO get the full mapping
-
-
-void app_init(void) {
+void app_init(led_on_config_t *app_config) {
     // Let us produce output on the pin.
-    hal_gpio_set_output(LED_PIN);
+    hal_gpio_set_output(app_config->led_pin);
 
     // Turn it on
-    hal_gpio_set(LED_PIN, 1);
+    hal_gpio_set(app_config->led_pin, 1);
 }
 
 void app_loop(void) {

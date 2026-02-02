@@ -1,8 +1,16 @@
 TARGET_BOARD_NAME ?= STM32F030F4
 APP ?= blink
 
+PRODUCT = $(TARGET_BOARD_NAME)-$(APP)
+PRODUCT_DIR = products/$(PRODUCT)
+
 BOARD_DIR = board/$(TARGET_BOARD_NAME)
 BUILD_DIR = build
+
+# Check that product configuration exists
+ifeq (,$(wildcard $(PRODUCT_DIR)/main.c))
+$(error Product $(PRODUCT) is not configured. Create $(PRODUCT_DIR)/main.c)
+endif
 
 # Board defines: BOARD_CC, BOARD_OBJCOPY, BOARD_SIZE, BOARD_CFLAGS, BOARD_LDFLAGS, BOARD_OBJS, BOARD_TARGETS
 include $(BOARD_DIR)/board.mk
@@ -20,8 +28,7 @@ ELF = $(BUILD_DIR)/firmware.elf
 HEX = $(BUILD_DIR)/firmware.hex
 BIN = $(BUILD_DIR)/firmware.bin
 
-# The non-board object files.  It might be handy to let the chosen app define
-# the necessary object files at some point.
+# The non-board object files
 APP_OBJS = $(BUILD_DIR)/main.o $(BUILD_DIR)/app.o
 
 all: $(ELF) $(HEX) $(BIN)
@@ -33,11 +40,11 @@ $(BUILD_DIR):
 $(BUILD_DIR)/%.o: $(BOARD_DIR)/%.c | $(BUILD_DIR)
 	$(CC) -c $(CFLAGS) -Iinclude $< -o $@
 
-$(BUILD_DIR)/%.o: src/%.c | $(BUILD_DIR)
-	$(CC) -c $(CFLAGS) -Iinclude $< -o $@
-
 $(BUILD_DIR)/%.o: src/apps/$(APP)/%.c | $(BUILD_DIR)
 	$(CC) -c $(CFLAGS) -Iinclude $< -o $@
+
+$(BUILD_DIR)/main.o: $(PRODUCT_DIR)/main.c | $(BUILD_DIR)
+	$(CC) -c $(CFLAGS) -Iinclude -Isrc/apps/$(APP) $< -o $@
 
 $(ELF): $(BOARD_OBJS) $(APP_OBJS)
 	$(CC) $(LDFLAGS) -o $@ $^
