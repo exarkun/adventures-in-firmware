@@ -1,24 +1,20 @@
-#include "app/app.h"
 #include "hal/hal.h"
 
-// TODO Pin mappings are Core+ specific, need better factoring
-// TODO PARAMETERS NOT GLOBALS!!
-#define D5  1
-#define D10 4
-#define D11 5
+#include "app.h"
 
-#define LED_PIN     D5
-#define TRIGGER_PIN D11
-#define ECHO_PIN    D10
+static distance_config_t *app_config;
 
-void app_init(void) {
-    hal_gpio_set_output(LED_PIN);
-    hal_
+void app_init(distance_config_t *config) {
+    app_config = config;
+
+    hal_gpio_set_output(config->led);
+    hal_gpio_set_output(config->trigger);
+    hal_gpio_set_input(config->echo);
 }
 
 void app_loop(void) {
-    hal_gpio_set(LED_PIN, 1);      // LED on
+    hal_gpio_set(app_config->led, 1);
     hal_delay_ms(100);
-    hal_gpio_set(LED_PIN, 0);      // LED off
+    hal_gpio_set(app_config->led, 0);
     hal_delay_ms(100);
 }
