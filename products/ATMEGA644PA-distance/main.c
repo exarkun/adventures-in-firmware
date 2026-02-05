@@ -6,18 +6,17 @@
 int main(void) {
   hal_init();
 
-  static struct hal_pin_s led_pin = {
-    .port = HAL_PORT_B,
-    .bit = 1,
-  };
-  static struct hal_pin_s trigger_pin = {
-    .port = HAL_PORT_B,
-    .bit = 5,
-  };
-  static struct hal_pin_s echo_pin = {
-    .port = HAL_PORT_B,
-    .bit = 6,
-  };
+  // Microduino Core+ pin D5
+  static struct hal_pin_s led_pin     = { .port = HAL_PORT_B, .bit = 1 };
+
+  // Microduino Core+ pin D9
+  static struct hal_pin_s trigger_pin = { .port = HAL_PORT_D, .bit = 5 };
+
+  // High-precision pulse measurement, required for a precise result, is only
+  // available on PD6 (Microduino Core+ pin D8) on this board, so that's what
+  // we must use for the echo pin.
+  static struct hal_pin_s echo_pin    = { .port = HAL_PORT_D, .bit = 6 };
+
   static distance_config_t app_config = {
     .led = &led_pin,
     .trigger = &trigger_pin,
@@ -32,4 +31,3 @@ int main(void) {
 
   return 0;
 }
-
