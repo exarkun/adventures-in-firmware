@@ -29,7 +29,7 @@ HEX = $(BUILD_DIR)/$(PRODUCT).hex
 BIN = $(BUILD_DIR)/$(PRODUCT).bin
 
 # The non-board object files
-APP_OBJS = $(BUILD_DIR)/main.o $(BUILD_DIR)/app.o
+APP_OBJS = $(BUILD_DIR)/main.o $(BUILD_DIR)/app.o $(BUILD_DIR)/rcwl_1601.o
 
 all: $(ELF) $(HEX) $(BIN)
 	@$(SIZE) $(ELF)
@@ -40,8 +40,11 @@ $(BUILD_DIR):
 $(BUILD_DIR)/%.o: $(BOARD_DIR)/%.c | $(BUILD_DIR)
 	$(CC) -c $(CFLAGS) -Iinclude $< -o $@
 
+$(BUILD_DIR)/%.o: src/library/%.c | $(BUILD_DIR)
+	$(CC) -c $(CFLAGS) -Iinclude -Isrc/library $< -o $@
+
 $(BUILD_DIR)/%.o: src/apps/$(APP)/%.c | $(BUILD_DIR)
-	$(CC) -c $(CFLAGS) -Iinclude $< -o $@
+	$(CC) -c $(CFLAGS) -Iinclude -Isrc/library $< -o $@
 
 $(BUILD_DIR)/main.o: $(PRODUCT_DIR)/main.c | $(BUILD_DIR)
 	$(CC) -c $(CFLAGS) -Iinclude -I$(BOARD_DIR) -Isrc/apps/$(APP) $< -o $@
