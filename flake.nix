@@ -40,9 +40,11 @@
         };
       in {
         packages = {
+          copilot-experiment = pkgs.haskell.packages.ghc910.callCabal2nix "copilot-experiment" ./copilot-experiment {};
+
           blink_atmega644pa = mkFirmware {
             targetBoardName = "ATMEGA644PA";
-            nativeBuildInputs = [ pkgs.pkgsCross.avr.buildPackages.gcc ]; 
+            nativeBuildInputs = [ pkgs.pkgsCross.avr.buildPackages.gcc ];
             app = "blink";
           };
           blink_stm32f030f4 = mkFirmware {
@@ -61,6 +63,11 @@
             nativeBuildInputs = [ pkgs.pkgsCross.avr.buildPackages.gcc ];
             app = "pin_tool";
           };
+        };
+
+        devShells.copilot = pkgs.haskell.packages.ghc910.shellFor {
+          packages = _: [];
+          nativeBuildInputs = [ pkgs.cabal-install pkgs.zlib pkgs.haskell-language-server ];
         };
 
         devShells.default = pkgs.mkShell {
