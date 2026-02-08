@@ -14,17 +14,29 @@ extra-doc-files:    CHANGELOG.md
 -- extra-source-files:
 
 common warnings
-    ghc-options: -Wall
+  ghc-options: -Wall
+
+common language
+  default-language: GHC2024
+  default-extensions:
+      NoImplicitPrelude
 
 executable copilot-experiment
-    import:           warnings
-    main-is:          Main.hs
-    -- other-modules:
-    -- other-extensions:
-    default-extensions:
-        NoImplicitPrelude
-    build-depends:    base ^>=4.20.2.0
+  import:           warnings, language
+  main-is:          Main.hs
+  hs-source-dirs:   app
+  build-depends:    copilot-experiment
+                  , base
+                  , copilot
+                  , copilot-c99
+library
+  import:           warnings, language
+  exposed-modules:
+    Control.Firmware.App.Blinker
+    Control.Firmware.App.Demo
+    Control.Firmware.Combinators
+    Control.Firmware.Hardware.Pin
+
+  hs-source-dirs: src/
+  build-depends:    base ^>=4.20.2.0
                     , copilot
-                    , copilot-c99
-    hs-source-dirs:   app
-    default-language: GHC2024
