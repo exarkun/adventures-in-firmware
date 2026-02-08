@@ -29,7 +29,7 @@ HEX = $(BUILD_DIR)/$(PRODUCT).hex
 BIN = $(BUILD_DIR)/$(PRODUCT).bin
 
 # The non-board object files
-APP_OBJS = $(BUILD_DIR)/main.o $(BUILD_DIR)/app.o $(BUILD_DIR)/rcwl_1601.o
+APP_OBJS = $(BUILD_DIR)/main.o $(BUILD_DIR)/app.o $(BUILD_DIR)/rcwl_1601.o $(BUILD_DIR)/nrf24.o $(BUILD_DIR)/nrf24l01.o
 
 all: $(ELF) $(HEX) $(BIN)
 	@$(SIZE) $(ELF)
@@ -41,13 +41,16 @@ $(BUILD_DIR)/%.o: $(BOARD_DIR)/%.c | $(BUILD_DIR)
 	$(CC) -c $(CFLAGS) -Iinclude $< -o $@
 
 $(BUILD_DIR)/%.o: src/library/%.c | $(BUILD_DIR)
-	$(CC) -c $(CFLAGS) -Iinclude -Isrc/library $< -o $@
+	$(CC) -c $(CFLAGS) -Iinclude -Isrc/library -I$(NRF24) $< -o $@
 
 $(BUILD_DIR)/%.o: src/apps/$(APP)/%.c | $(BUILD_DIR)
 	$(CC) -c $(CFLAGS) -Iinclude -Isrc/library $< -o $@
 
 $(BUILD_DIR)/main.o: $(PRODUCT_DIR)/main.c | $(BUILD_DIR)
 	$(CC) -c $(CFLAGS) -Iinclude -I$(BOARD_DIR) -Isrc/apps/$(APP) $< -o $@
+
+$(BUILD_DIR)/nrf24l01.o: $(NRF24)/nrf24l01.c
+	$(CC) -c $(CFLAGS) $< -o $@
 
 $(ELF): $(BOARD_OBJS) $(APP_OBJS)
 	$(CC) $(LDFLAGS) -o $@ $^

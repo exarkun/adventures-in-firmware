@@ -34,10 +34,27 @@
         "type": "github"
       }
     },
+    "nrf24": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1682701344,
+        "narHash": "sha256-l2Akf9jwDTcV5CBedI671IwikYsnDUq8RbczcZ7B4Xo=",
+        "owner": "ebrezadev",
+        "repo": "nRF24L01-C-Driver",
+        "rev": "d3dd86f501de0600ef8c27cc8f9d15f19163a128",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ebrezadev",
+        "repo": "nRF24L01-C-Driver",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "flake-utils": "flake-utils",
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "nrf24": "nrf24"
       }
     },
     "systems": {

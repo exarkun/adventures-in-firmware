@@ -4,9 +4,13 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     flake-utils.url = "github:numtide/flake-utils";
+    nrf24 = {
+      url = "github:ebrezadev/nRF24L01-C-Driver";
+      flake = false;
+    };
   };
 
-  outputs = { self, nixpkgs, flake-utils }:
+  outputs = { self, nixpkgs, flake-utils, nrf24 }:
     flake-utils.lib.eachDefaultSystem (system:
       let
         pkgs = import nixpkgs {
@@ -30,7 +34,7 @@
           inherit nativeBuildInputs;
 
           buildPhase = ''
-            make TARGET_BOARD_NAME=${targetBoardName} APP=${app}
+            make TARGET_BOARD_NAME=${targetBoardName} APP=${app} NRF24=${nrf24}
           '';
 
           installPhase = ''
@@ -85,7 +89,12 @@
           # JLinkExe -device atmega328p -if SWD -speed 4000 -autoconnect 1
 
           shellHook = ''
-            echo "Cortex M0 Development Environment"
+            echo "Firmware Development Environment"
+
+            mkdir -p deps
+            ln -s ${nrf24} deps/nrf24
+            echo "Dependencies sym-linked in deps/"
+
             echo "Available commands:"
             echo "  nix build           - Build firmware"
             echo "  arm-none-eabi-gcc   - ARM GCC compiler"
